@@ -1,0 +1,4 @@
+﻿x,y,pearson_r,pearson_p,spearman_rho,spearman_p,n,between_aimag_r,between_aimag_p,n_aimag
+wage_rel,net_mig_rate,0.3422,0.0,0.1994,0.0003,330,0.724,0.0001,22
+unemployment_rate,net_mig_rate,0.0794,0.15,0.0973,0.0777,330,0.2294,0.3044,22
+log_wage,net_mig_rate,0.1071,0.052,0.0546,0.323,330,0.7349,0.0001,22

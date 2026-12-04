@@ -1,0 +1,19 @@
+﻿model,term,coef,se_cluster,p_value,n,r2
+M1: wage_rel + unemp + year FE,wage_rel,31.0218,10.9958,0.0048,330,0.4093
+M1: wage_rel + unemp + year FE,unemployment_rate,-0.0312,0.2315,0.8929,330,0.4093
+M2: lagged predictors + year FE,wage_rel_lag1,28.1391,9.499,0.0031,308,0.4661
+M2: lagged predictors + year FE,unemployment_rate_lag1,-0.0379,0.214,0.8596,308,0.4661
+M3: M1 without Ulaanbaatar,wage_rel,25.5351,10.5308,0.0153,315,0.44
+M3: M1 without Ulaanbaatar,unemployment_rate,0.0613,0.2057,0.7657,315,0.44
+M4: within-aimag (aimag FE + year FE),wage_rel,7.6128,15.4979,0.6233,330,0.6117
+M4: within-aimag (aimag FE + year FE),unemployment_rate,-0.1447,0.267,0.5877,330,0.6117
+M5: 2017–2019 гажигтай онгүй,wage_rel,36.211,13.2864,0.0064,264,0.3302
+M5: 2017–2019 гажигтай онгүй,unemployment_rate,-0.0013,0.285,0.9964,264,0.3302
+M6: ирэх шилжилт (in ‰),wage_rel,38.7909,11.4416,0.0007,330,0.4387
+M6: ирэх шилжилт (in ‰),unemployment_rate,-0.0491,0.1887,0.7945,330,0.4387
+M7: явах шилжилт (out ‰),wage_rel,7.7691,12.7778,0.5432,330,0.3362
+M7: явах шилжилт (out ‰),unemployment_rate,-0.018,0.3241,0.9557,330,0.3362
+M8: аймгийн дундаж (between),wage_rel,35.4774,19.1412,0.0638,22,0.5243
+M8: аймгийн дундаж (between),unemployment_rate,-0.0299,0.8,0.9701,22,0.5243
+"M9: between, нийслэлгүй",wage_rel,25.9613,18.1063,0.1516,21,0.4675
+"M9: between, нийслэлгүй",unemployment_rate,0.2955,0.5453,0.5879,21,0.4675

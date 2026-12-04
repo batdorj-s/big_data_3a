@@ -1,0 +1,264 @@
+{
+ "correlations": [
+  {
+   "x": "wage_rel",
+   "y": "net_mig_rate",
+   "pearson_r": 0.3422,
+   "pearson_p": 0.0,
+   "spearman_rho": 0.1994,
+   "spearman_p": 0.0003,
+   "n": 330,
+   "between_aimag_r": 0.724,
+   "between_aimag_p": 0.0001,
+   "n_aimag": 22
+  },
+  {
+   "x": "unemployment_rate",
+   "y": "net_mig_rate",
+   "pearson_r": 0.0794,
+   "pearson_p": 0.15,
+   "spearman_rho": 0.0973,
+   "spearman_p": 0.0777,
+   "n": 330,
+   "between_aimag_r": 0.2294,
+   "between_aimag_p": 0.3044,
+   "n_aimag": 22
+  },
+  {
+   "x": "log_wage",
+   "y": "net_mig_rate",
+   "pearson_r": 0.1071,
+   "pearson_p": 0.052,
+   "spearman_rho": 0.0546,
+   "spearman_p": 0.323,
+   "n": 330,
+   "between_aimag_r": 0.7349,
+   "between_aimag_p": 0.0001,
+   "n_aimag": 22
+  }
+ ],
+ "group_comparison": [
+  {
+   "variable": "net_mig_rate",
+   "anova_F": 22.2108,
+   "anova_p": 0.0,
+   "kruskal_H": 60.75583,
+   "kruskal_p": 0.0
+  },
+  {
+   "variable": "unemployment_rate",
+   "anova_F": 2.5519,
+   "anova_p": 0.03908,
+   "kruskal_H": 14.64609,
+   "kruskal_p": 0.00549
+  },
+  {
+   "variable": "wage_rel",
+   "anova_F": 27.53684,
+   "anova_p": 0.0,
+   "kruskal_H": 104.41277,
+   "kruskal_p": 0.0
+  }
+ ],
+ "trend_top": [
+  {
+   "aimag": "Улаанбаатар",
+   "pop_change_pct": 43.98,
+   "cum_net_migration": 244052
+  },
+  {
+   "aimag": "Говьсүмбэр",
+   "pop_change_pct": 38.3,
+   "cum_net_migration": -210
+  },
+  {
+   "aimag": "Баян-Өлгий",
+   "pop_change_pct": 33.11,
+   "cum_net_migration": -10981
+  }
+ ],
+ "trend_bottom": [
+  {
+   "aimag": "Архангай",
+   "pop_change_pct": 7.97,
+   "cum_net_migration": -19694
+  },
+  {
+   "aimag": "Завхан",
+   "pop_change_pct": 5.8,
+   "cum_net_migration": -18326
+  },
+  {
+   "aimag": "Говь-Алтай",
+   "pop_change_pct": 4.62,
+   "cum_net_migration": -14035
+  }
+ ],
+ "ub_share_2010": 44.57059061089848,
+ "ub_share_2024": 49.7227474414366,
+ "median_wage_growth_pct": 574.0416946872899,
+ "regression": [
+  {
+   "model": "M1: wage_rel + unemp + year FE",
+   "term": "wage_rel",
+   "coef": 31.0218,
+   "se_cluster": 10.9958,
+   "p_value": 0.0048,
+   "n": 330,
+   "r2": 0.4093
+  },
+  {
+   "model": "M1: wage_rel + unemp + year FE",
+   "term": "unemployment_rate",
+   "coef": -0.0312,
+   "se_cluster": 0.2315,
+   "p_value": 0.8929,
+   "n": 330,
+   "r2": 0.4093
+  },
+  {
+   "model": "M2: lagged predictors + year FE",
+   "term": "wage_rel_lag1",
+   "coef": 28.1391,
+   "se_cluster": 9.499,
+   "p_value": 0.0031,
+   "n": 308,
+   "r2": 0.4661
+  },
+  {
+   "model": "M2: lagged predictors + year FE",
+   "term": "unemployment_rate_lag1",
+   "coef": -0.0379,
+   "se_cluster": 0.214,
+   "p_value": 0.8596,
+   "n": 308,
+   "r2": 0.4661
+  },
+  {
+   "model": "M3: M1 without Ulaanbaatar",
+   "term": "wage_rel",
+   "coef": 25.5351,
+   "se_cluster": 10.5308,
+   "p_value": 0.0153,
+   "n": 315,
+   "r2": 0.44
+  },
+  {
+   "model": "M3: M1 without Ulaanbaatar",
+   "term": "unemployment_rate",
+   "coef": 0.0613,
+   "se_cluster": 0.2057,
+   "p_value": 0.7657,
+   "n": 315,
+   "r2": 0.44
+  },
+  {
+   "model": "M4: within-aimag (aimag FE + year FE)",
+   "term": "wage_rel",
+   "coef": 7.6128,
+   "se_cluster": 15.4979,
+   "p_value": 0.6233,
+   "n": 330,
+   "r2": 0.6117
+  },
+  {
+   "model": "M4: within-aimag (aimag FE + year FE)",
+   "term": "unemployment_rate",
+   "coef": -0.1447,
+   "se_cluster": 0.267,
+   "p_value": 0.5877,
+   "n": 330,
+   "r2": 0.6117
+  },
+  {
+   "model": "M5: 2017–2019 гажигтай онгүй",
+   "term": "wage_rel",
+   "coef": 36.211,
+   "se_cluster": 13.2864,
+   "p_value": 0.0064,
+   "n": 264,
+   "r2": 0.3302
+  },
+  {
+   "model": "M5: 2017–2019 гажигтай онгүй",
+   "term": "unemployment_rate",
+   "coef": -0.0013,
+   "se_cluster": 0.285,
+   "p_value": 0.9964,
+   "n": 264,
+   "r2": 0.3302
+  },
+  {
+   "model": "M6: ирэх шилжилт (in ‰)",
+   "term": "wage_rel",
+   "coef": 38.7909,
+   "se_cluster": 11.4416,
+   "p_value": 0.0007,
+   "n": 330,
+   "r2": 0.4387
+  },
+  {
+   "model": "M6: ирэх шилжилт (in ‰)",
+   "term": "unemployment_rate",
+   "coef": -0.0491,
+   "se_cluster": 0.1887,
+   "p_value": 0.7945,
+   "n": 330,
+   "r2": 0.4387
+  },
+  {
+   "model": "M7: явах шилжилт (out ‰)",
+   "term": "wage_rel",
+   "coef": 7.7691,
+   "se_cluster": 12.7778,
+   "p_value": 0.5432,
+   "n": 330,
+   "r2": 0.3362
+  },
+  {
+   "model": "M7: явах шилжилт (out ‰)",
+   "term": "unemployment_rate",
+   "coef": -0.018,
+   "se_cluster": 0.3241,
+   "p_value": 0.9557,
+   "n": 330,
+   "r2": 0.3362
+  },
+  {
+   "model": "M8: аймгийн дундаж (between)",
+   "term": "wage_rel",
+   "coef": 35.4774,
+   "se_cluster": 19.1412,
+   "p_value": 0.0638,
+   "n": 22,
+   "r2": 0.5243
+  },
+  {
+   "model": "M8: аймгийн дундаж (between)",
+   "term": "unemployment_rate",
+   "coef": -0.0299,
+   "se_cluster": 0.8,
+   "p_value": 0.9701,
+   "n": 22,
+   "r2": 0.5243
+  },
+  {
+   "model": "M9: between, нийслэлгүй",
+   "term": "wage_rel",
+   "coef": 25.9613,
+   "se_cluster": 18.1063,
+   "p_value": 0.1516,
+   "n": 21,
+   "r2": 0.4675
+  },
+  {
+   "model": "M9: between, нийслэлгүй",
+   "term": "unemployment_rate",
+   "coef": 0.2955,
+   "se_cluster": 0.5453,
+   "p_value": 0.5879,
+   "n": 21,
+   "r2": 0.4675
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "series": "Улаанбаатарын жилийн дундаж хүн ам (мянган хүн), 1990–2024",
+ "holdout": "2020–2024",
+ "metrics": [
+  {
+   "model": "Naive",
+   "RMSE": 166.841,
+   "MAE": 153.176,
+   "MAPE_%": 9.035
+  },
+  {
+   "model": "Drift (naive + чиг)",
+   "RMSE": 58.632,
+   "MAE": 55.077,
+   "MAPE_%": 3.258
+  },
+  {
+   "model": "Moving Average (3)",
+   "RMSE": 198.609,
+   "MAE": 187.276,
+   "MAPE_%": 11.082
+  },
+  {
+   "model": "Holt (damped)",
+   "RMSE": 53.809,
+   "MAE": 50.607,
+   "MAPE_%": 2.994
+  },
+  {
+   "model": "ARIMA(2, 2, 1)",
+   "RMSE": 55.619,
+   "MAE": 52.218,
+   "MAPE_%": 3.089
+  }
+ ],
+ "best": "Holt (damped)",
+ "arima_order_train": "(2, 2, 1)",
+ "arima_order_full": "(0, 2, 2)",
+ "forecast": [
+  {
+   "year": 2025,
+   "Naive": 1757.5,
+   "Drift (naive + чиг)": 1792.5,
+   "Moving Average (3)": 1716.0,
+   "Holt (damped)": 1797.4,
+   "ARIMA(0, 2, 2)": 1795.8,
+   "ARIMA_lo95": 1780.6,
+   "ARIMA_hi95": 1810.9
+  },
+  {
+   "year": 2026,
+   "Naive": 1757.5,
+   "Drift (naive + чиг)": 1827.5,
+   "Moving Average (3)": 1716.0,
+   "Holt (damped)": 1837.1,
+   "ARIMA(0, 2, 2)": 1837.6,
+   "ARIMA_lo95": 1799.5,
+   "ARIMA_hi95": 1875.6
+  },
+  {
+   "year": 2027,
+   "Naive": 1757.5,
+   "Drift (naive + чиг)": 1862.5,
+   "Moving Average (3)": 1716.0,
+   "Holt (damped)": 1876.6,
+   "ARIMA(0, 2, 2)": 1879.4,
+   "ARIMA_lo95": 1820.5,
+   "ARIMA_hi95": 1938.3
+  },
+  {
+   "year": 2028,
+   "Naive": 1757.5,
+   "Drift (naive + чиг)": 1897.5,
+   "Moving Average (3)": 1716.0,
+   "Holt (damped)": 1915.9,
+   "ARIMA(0, 2, 2)": 1921.2,
+   "ARIMA_lo95": 1840.6,
+   "ARIMA_hi95": 2001.8
+  },
+  {
+   "year": 2029,
+   "Naive": 1757.5,
+   "Drift (naive + чиг)": 1932.5,
+   "Moving Average (3)": 1716.0,
+   "Holt (damped)": 1954.9,
+   "ARIMA(0, 2, 2)": 1963.0,
+   "ARIMA_lo95": 1859.5,
+   "ARIMA_hi95": 2066.5
+  }
+ ],
+ "actual_2025_preliminary": 1785.075
+}

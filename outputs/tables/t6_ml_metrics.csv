@@ -1,0 +1,6 @@
+﻿model,RMSE,MAE
+Baseline: naive (өмнөх оны утга),7.407,6.168
+Baseline: аймгийн түүхэн дундаж,7.687,5.857
+Ridge regression,7.188,5.517
+Random Forest,6.786,5.483
+Gradient Boosting,8.662,6.681

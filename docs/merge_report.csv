@@ -1,0 +1,4 @@
+﻿step,rows_left,rows_right,rows_after,unmatched_left,unmatched_right,unmatched_examples
++ migration,330,330,330,0,0,байхгүй
++ unemployment,330,330,330,0,0,байхгүй
++ wage,330,330,330,0,0,байхгүй

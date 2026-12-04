@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+.venv/
+venv/
+report/report.html
+slides/_dashboard_top.png

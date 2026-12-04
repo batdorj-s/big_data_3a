@@ -1,0 +1,86 @@
+{
+ "best_model": "Random Forest",
+ "best_tree": "Random Forest",
+ "metrics": [
+  {
+   "model": "Baseline: naive (өмнөх оны утга)",
+   "RMSE": 7.407,
+   "MAE": 6.168
+  },
+  {
+   "model": "Baseline: аймгийн түүхэн дундаж",
+   "RMSE": 7.687,
+   "MAE": 5.857
+  },
+  {
+   "model": "Ridge regression",
+   "RMSE": 7.188,
+   "MAE": 5.517
+  },
+  {
+   "model": "Random Forest",
+   "RMSE": 6.786,
+   "MAE": 5.483
+  },
+  {
+   "model": "Gradient Boosting",
+   "RMSE": 8.662,
+   "MAE": 6.681
+  }
+ ],
+ "shap_top": {
+  "Цэвэр шилжилт (t-1)": 3.405,
+  "Цалингийн өсөлт %": 2.121,
+  "Хүн амын өсөлт (t-1)": 1.46,
+  "Аймгийн түүхэн дундаж": 0.852,
+  "Харьц. цалин (t-1)": 0.471,
+  "Ажилгүйдэл (t-1)": 0.324,
+  "ln(хүн ам)": 0.29,
+  "Нийслэл эсэх": 0.023
+ },
+ "scenario_mean_delta": {
+  "Δ wage+10% (Ridge)": 0.1829090909090909,
+  "Δ unemp+10% (Ridge)": 0.06168181818181818,
+  "Δ wage+10% (RandomForest)": -0.03836363636363637,
+  "Δ unemp+10% (RandomForest)": 0.06540909090909092
+ },
+ "n_train": 198,
+ "n_test": 88,
+ "walkforward": [
+  {
+   "model": "Baseline: naive (өмнөх оны утга)",
+   "RMSE_mean": 7.787,
+   "RMSE_sd": 3.366,
+   "MAE_mean": 6.72,
+   "wilcoxon_p_vs_naive": NaN
+  },
+  {
+   "model": "Baseline: аймгийн түүхэн дундаж",
+   "RMSE_mean": 8.477,
+   "RMSE_sd": 3.261,
+   "MAE_mean": 7.153,
+   "wilcoxon_p_vs_naive": 0.665168395660733
+  },
+  {
+   "model": "Ridge regression",
+   "RMSE_mean": 6.732,
+   "RMSE_sd": 4.222,
+   "MAE_mean": 5.751,
+   "wilcoxon_p_vs_naive": 0.006886003573267647
+  },
+  {
+   "model": "Random Forest",
+   "RMSE_mean": 6.976,
+   "RMSE_sd": 4.526,
+   "MAE_mean": 6.076,
+   "wilcoxon_p_vs_naive": 0.04523608524316402
+  },
+  {
+   "model": "Gradient Boosting",
+   "RMSE_mean": 7.669,
+   "RMSE_sd": 4.352,
+   "MAE_mean": 6.349,
+   "wilcoxon_p_vs_naive": 0.07311182958234444
+  }
+ ]
+}

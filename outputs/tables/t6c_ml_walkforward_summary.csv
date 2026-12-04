@@ -1,0 +1,6 @@
+﻿model,RMSE_mean,RMSE_sd,MAE_mean,wilcoxon_p_vs_naive
+Baseline: naive (өмнөх оны утга),7.787,3.366,6.72,
+Baseline: аймгийн түүхэн дундаж,8.477,3.261,7.153,0.6652
+Ridge regression,6.732,4.222,5.751,0.0069
+Random Forest,6.976,4.526,6.076,0.0452
+Gradient Boosting,7.669,4.352,6.349,0.0731

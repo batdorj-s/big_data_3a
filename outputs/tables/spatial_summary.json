@@ -1,0 +1,49 @@
+{
+ "weights": "queen contiguity (2 km buffer), row-standardised",
+ "n": 22,
+ "permutations": 9999,
+ "global": [
+  {
+   "variable": "net_mig_rate",
+   "label": "Цэвэр шилжилт ‰",
+   "moran_I": 0.075,
+   "expected_I": -0.0476,
+   "p_perm": 0.3745
+  },
+  {
+   "variable": "in_mig_rate",
+   "label": "Ирэх шилжилт ‰",
+   "moran_I": 0.3528,
+   "expected_I": -0.0476,
+   "p_perm": 0.0042
+  },
+  {
+   "variable": "out_mig_rate",
+   "label": "Явах шилжилт ‰",
+   "moran_I": 0.1363,
+   "expected_I": -0.0476,
+   "p_perm": 0.1888
+  },
+  {
+   "variable": "wage_rel",
+   "label": "Харьцангуй цалин",
+   "moran_I": 0.0517,
+   "expected_I": -0.0476,
+   "p_perm": 0.4647
+  },
+  {
+   "variable": "unemployment_rate",
+   "label": "Ажилгүйдэл %",
+   "moran_I": 0.1246,
+   "expected_I": -0.0476,
+   "p_perm": 0.2214
+  }
+ ],
+ "lisa_significant_fdr": [],
+ "lisa_min_p_raw": 0.0296,
+ "distance_to_ub_spearman": {
+  "rho": -0.30129870129870134,
+  "p": 0.1844190014873057,
+  "n": 21
+ }
+}

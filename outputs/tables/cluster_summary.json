@@ -1,0 +1,47 @@
+{
+ "k": 3,
+ "silhouette": 0.377,
+ "ari_kmeans_vs_ward": 0.8354269001462372,
+ "pca_explained_%": [
+  47.4,
+  28.2
+ ],
+ "profiles": [
+  {
+   "cluster": 1,
+   "net_mig_rate": 4.82,
+   "in_mig_rate": 10.9,
+   "out_mig_rate": 6.07,
+   "pop_growth_pct": 2.52,
+   "unemployment_rate": 9.69,
+   "wage_rel": 0.87,
+   "log_pop": 12.99,
+   "n": 2,
+   "members": "Баян-Өлгий, Улаанбаатар"
+  },
+  {
+   "cluster": 2,
+   "net_mig_rate": -5.24,
+   "in_mig_rate": 24.83,
+   "out_mig_rate": 30.07,
+   "pop_growth_pct": 1.04,
+   "unemployment_rate": 9.2,
+   "wage_rel": 1.09,
+   "log_pop": 11.05,
+   "n": 4,
+   "members": "Говьсүмбэр, Дархан-Уул, Орхон, Өмнөговь"
+  },
+  {
+   "cluster": 3,
+   "net_mig_rate": -15.57,
+   "in_mig_rate": 11.18,
+   "out_mig_rate": 26.75,
+   "pop_growth_pct": -0.04,
+   "unemployment_rate": 5.99,
+   "wage_rel": 0.78,
+   "log_pop": 11.31,
+   "n": 16,
+   "members": "Архангай, Баянхонгор, Булган, Говь-Алтай, Дорноговь, Дорнод, Дундговь, Завхан, Сэлэнгэ, Сүхбаатар, Төв, Увс, Ховд, Хэнтий, Хөвсгөл, Өвөрхангай"
+  }
+ ]
+}
