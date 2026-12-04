@@ -6,7 +6,7 @@ from matplotlib.colors import ListedColormap, TwoSlopeNorm
 from matplotlib.patches import Patch
 
 from config import GEO_PATH, ISO_TO_AIMAG, PROCESSED, TAB
-from style import AQUA, BLUE, DIVERGING, INK2, ORANGE, SEQ, plt, save
+from style import AQUA, BLUE, DIVERGING, INK2, ORANGE, SEQ, headline, plt, save
 
 SMALL = {"Улаанбаатар", "Орхон", "Дархан-Уул", "Говьсүмбэр"}
 PROJ = "+proj=lcc +lat_1=44 +lat_2=50 +lat_0=47 +lon_0=104 +datum=WGS84 +units=m"
@@ -55,20 +55,23 @@ def style_ax(ax):
 
 
 def fig17_net_migration(g):
-    fig, ax = plt.subplots(figsize=(11, 6.2))
+    fig, ax = plt.subplots(figsize=(11, 5.4))
     lim = np.ceil(g["net_mig_rate_avg"].abs().max())
     g.plot(column="net_mig_rate_avg", ax=ax, cmap=DIVERGING, norm=TwoSlopeNorm(0, -lim, lim),
            edgecolor="white", linewidth=1.2, legend=True,
            legend_kwds={"label": "1000 хүнд ногдох цэвэр шилжилт, ‰", "shrink": .7})
     label(ax, g, "net_mig_rate_avg", "{:+.1f}", 7.5)
     style_ax(ax)
-    ax.set_title("Аймгуудын жилийн дундаж цэвэр шилжилт, 2010–2024 (‰)")
+    npos = int((g["net_mig_rate_avg"] > 0).sum())
+    fig.tight_layout()
+    headline(fig, f"Хүн ам татдаг нь {npos} нэгж — нийслэл ба говийн уул уурхайн бүс; баруун ба хангайн бүс хамгийн их алддаг",
+             "Аймгуудын 2010–2024 оны жилийн дундаж цэвэр шилжилт, ‰ · цэнхэр = татдаг, улбар шар = алддаг")
     save(fig, "fig17_map_net_migration.png",
          "Эх сурвалж: ҮСХ DataMart (data.1212.mn); хил: geoBoundaries / OpenStreetMap (ODbL)")
 
 
 def fig18_small_multiples(g):
-    fig, axes = plt.subplots(2, 2, figsize=(13, 8.4))
+    fig, axes = plt.subplots(2, 2, figsize=(13, 7.4))
     panels = [
         (axes[0, 0], "pop_change_pct", SEQ, "а. Хүн амын өөрчлөлт 2010→2024, %", "{:.0f}%"),
         (axes[0, 1], "wage_rel_recent", SEQ, "б. Харьцангуй цалин, 2020–2024 (улсын дундаж = 1)", "{:.2f}"),
@@ -90,8 +93,9 @@ def fig18_small_multiples(g):
     ax.legend(handles=[Patch(color=colors[c], label=names[c]) for c in colors], loc="lower left", fontsize=8)
     style_ax(ax)
     ax.set_title("г. Кластер (KMeans, k = 3)", fontsize=11)
-    fig.suptitle("Аймгуудын гол үзүүлэлтүүд газрын зураг дээр", x=0.02, ha="left", fontweight="bold", fontsize=13)
     fig.tight_layout()
+    headline(fig, "Цалингийн газрын зураг шилжилтийнхтэй давхцдаг, ажилгүйдлийнх давхцдаггүй",
+             "Өмнөговь, Дорноговийн өндөр цалин ↔ хүн ам татах; ажилгүйдэл өндөр Баян-Өлгий, Сэлэнгэ шилжилтээрээ дунд зэрэг")
     save(fig, "fig18_map_small_multiples.png",
          "Эх сурвалж: ҮСХ DataMart (data.1212.mn); хил: geoBoundaries / OpenStreetMap (ODbL). "
          "Жижиг нэгжүүдийн (УБ, Орхон, Дархан-Уул, Говьсүмбэр) утгыг тайлангийн Хүснэгт 8, Зураг 2-оос үзнэ үү.")

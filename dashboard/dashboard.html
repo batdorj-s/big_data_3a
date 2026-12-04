@@ -3941,7 +3941,9 @@ table.t{width:100%;border-collapse:collapse;font-size:13px} .t th{text-align:lef
 .sub-page{display:none} .sub-page.on{display:block}
 .list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none} .list li{display:flex;justify-content:space-between;gap:8px}
 .list b{font-variant-numeric:tabular-nums}
-.muted{color:var(--ink2);font-size:13px} .hint{color:var(--ink3);font-size:12px}
+.muted{color:var(--ink2);font-size:13px}
+.ins{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:#f2f5fc;color:var(--ink);font-size:13px;line-height:1.45}
+.ins b{color:var(--navy)} .hint{color:var(--ink3);font-size:12px}
 .cluster{border-left:none} .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .cat{display:flex;flex-direction:column;gap:2px} .cat code{font-size:12px;color:var(--ink2)}
 a{color:var(--blue)}
@@ -3974,29 +3976,29 @@ a{color:var(--blue)}
   <section class="page" data-page="overview">
    <div class="grid g3" id="insights" style="margin-bottom:16px"></div>
    <div class="grid g21">
-    <div class="card"><h3 id="ov-map-t"></h3><p class="sub">Аймаг дээр дарж сонгоно · хулгана хүргэж утгыг харна</p><div class="mapwrap" id="ov-map"></div><div class="legend" id="ov-leg"></div></div>
-    <div class="card"><h3 id="ov-rank-t"></h3><p class="sub">Багана дээр дарж сонгоно</p><div class="plot tall" id="ov-rank"></div></div>
+    <div class="card"><h3 id="ov-map-t"></h3><p class="sub">Аймаг дээр дарж сонгоно · хулгана хүргэж утгыг харна</p><div class="mapwrap" id="ov-map"></div><div class="legend" id="ov-leg"></div><p class="ins" id="ov-map-i"></p></div>
+    <div class="card"><h3 id="ov-rank-t"></h3><p class="sub">Багана дээр дарж сонгоно</p><div class="plot tall" id="ov-rank"></div><p class="ins" id="ov-rank-i"></p></div>
    </div>
   </section>
 
   <section class="page" data-page="trends">
    <div class="grid">
-    <div class="card"><h3 id="tr-ts-t"></h3><p class="sub" id="tr-ts-s"></p><div class="plot tall" id="tr-ts"></div></div>
-    <div class="card"><h3 id="tr-cmp-t"></h3><p class="sub" id="tr-cmp-s"></p><div class="plot" id="tr-cmp"></div></div>
+    <div class="card"><h3 id="tr-ts-t"></h3><p class="sub" id="tr-ts-s"></p><div class="plot tall" id="tr-ts"></div><p class="ins" id="tr-ts-i"></p></div>
+    <div class="card"><h3 id="tr-cmp-t"></h3><p class="sub" id="tr-cmp-s"></p><div class="plot" id="tr-cmp"></div><p class="ins" id="tr-cmp-i"></p></div>
    </div>
   </section>
 
   <section class="page" data-page="relation">
    <div class="grid g2">
-    <div class="card"><h3 id="rel-sc-t"></h3><p class="sub">Бөмбөлөг = хүн ам · өнгө = кластер · цэг дээр дарж сонгоно</p><div class="plot tall" id="rel-sc"></div></div>
-    <div class="card"><h3>Ирэх ба явах шилжилтийн задаргаа</h3><p class="sub">β харьцангуй цалин, онын тогтмол нөлөө, кластерласан SE</p><div class="plot tall" id="rel-dec"></div></div>
-    <div class="card span"><h3>Регрессийн үр дүн</h3><p class="sub">Хамааран хувьсагч: цэвэр шилжилт ‰ (M6–M7: ирэх/явах ‰). Ногоон = p &lt; 0.05.</p><div id="rel-tab"></div></div>
+    <div class="card"><h3 id="rel-sc-t"></h3><p class="sub">Бөмбөлөг = хүн ам · өнгө = кластер · цэг дээр дарж сонгоно</p><div class="plot tall" id="rel-sc"></div><p class="ins" id="rel-sc-i"></p></div>
+    <div class="card"><h3>Ирэх ба явах шилжилтийн задаргаа</h3><p class="sub">β харьцангуй цалин, онын тогтмол нөлөө, кластерласан SE</p><div class="plot tall" id="rel-dec"></div><p class="ins"><b>Олдвор:</b> цалингийн нөлөө бүхэлдээ <b>ирэх</b> шилжилтээр дамждаг; явах шилжилтэд ач холбогдолгүй. Өндөр цалин шинэ хүн татдаг ч нутгийн хүмүүсээ барьж чаддаггүй — үйлчилгээ, амьдралын чанар чухал.</p></div>
+    <div class="card span"><h3>Регрессийн үр дүн</h3><p class="sub">Хамааран хувьсагч: цэвэр шилжилт ‰ (M6–M7: ирэх/явах ‰). Ногоон = p &lt; 0.05.</p><div id="rel-tab"></div><p class="ins"><b>Олдвор:</b> цалингийн коэффициент онын FE, өмнөх оны цалин, нийслэлгүй, 2017–2019-гүй бүх хувилбарт эерэг, ач холбогдолтой; аймгийн FE оруулахад алга болно → нөлөө нь аймгуудын <b>хоорондын</b> урт хугацааны ялгаа. Ажилгүйдэл бүх загварт ≈ 0.</p></div>
    </div>
   </section>
 
   <section class="page" data-page="map">
    <div class="grid g21">
-    <div class="card"><h3 id="mp-t"></h3><p class="sub">Аймаг дээр дарж сонгоно · бүс шүүлтүүр бусдыг бүдгэрүүлнэ</p><div class="mapwrap" id="mp-map"></div><div class="legend" id="mp-leg"></div></div>
+    <div class="card"><h3 id="mp-t"></h3><p class="sub">Аймаг дээр дарж сонгоно · бүс шүүлтүүр бусдыг бүдгэрүүлнэ</p><div class="mapwrap" id="mp-map"></div><div class="legend" id="mp-leg"></div><p class="ins" id="mp-i"></p></div>
     <div class="grid" style="align-content:start">
      <div class="card"><h3>Хамгийн өндөр</h3><ul class="list" id="mp-top"></ul></div>
      <div class="card"><h3>Хамгийн бага</h3><ul class="list" id="mp-bot"></ul></div>
@@ -4008,16 +4010,16 @@ a{color:var(--blue)}
   <section class="page" data-page="models">
    <div class="tabs" id="mtabs"><button data-t="ml" class="on">A · Машин сургалт</button><button data-t="fc">B · Таамаглал</button><button data-t="cl">C · Кластер</button></div>
    <div class="sub-page on" data-t="ml"><div class="grid g2">
-    <div class="card span"><h3>Walk-forward үнэлгээ: тест он бүрийн RMSE</h3><p class="sub">2018–2024 он бүрийг өмнөх бүх оноор сургаж таамагласан (бага нь сайн)</p><div class="plot" id="ml-wf"></div></div>
+    <div class="card span"><h3>Walk-forward үнэлгээ: тест он бүрийн RMSE</h3><p class="sub">2018–2024 он бүрийг өмнөх бүх оноор сургаж таамагласан (бага нь сайн)</p><div class="plot" id="ml-wf"></div><p class="ins" id="ml-wf-i"></p></div>
     <div class="card"><h3>Загваруудын дүн</h3><p class="sub">Wilcoxon: загварын алдаа naive-аас бага эсэх</p><div id="ml-tab"></div></div>
-    <div class="card"><h3>SHAP: хувьсагчийн ач холбогдол</h3><p class="sub">Random Forest · дундаж |SHAP|, ‰</p><div class="plot short" id="ml-shap"></div></div>
+    <div class="card"><h3>SHAP: хувьсагчийн ач холбогдол</h3><p class="sub">Random Forest · дундаж |SHAP|, ‰</p><div class="plot short" id="ml-shap"></div><p class="ins"><b>Олдвор:</b> өмнөх оны шилжилт ба цалингийн өсөлт таамагт хамгийн их нөлөөлдөг; ажилгүйдлийн нөлөө бага — H2 батлагдаагүйтэй нийцнэ.</p></div>
    </div></div>
    <div class="sub-page" data-t="fc"><div class="grid g21">
-    <div class="card"><h3>Улаанбаатарын хүн ам: бодит ба 2025–2029 таамаг</h3><p class="sub">Holt (damped) · ARIMA 95% интервал · naive</p><div class="plot tall" id="fc-ch"></div></div>
+    <div class="card"><h3>Улаанбаатарын хүн ам: бодит ба 2025–2029 таамаг</h3><p class="sub">Holt (damped) · ARIMA 95% интервал · naive</p><div class="plot tall" id="fc-ch"></div><p class="ins" id="fc-i"></p></div>
     <div class="card"><h3>Holdout 2020–2024</h3><p class="sub">Таамаглалын алдаа, мянган хүн</p><div id="fc-tab"></div></div>
    </div></div>
    <div class="sub-page" data-t="cl"><div class="grid g3" id="cl-cards" style="margin-bottom:16px"></div>
-    <div class="card"><h3>Аймгуудын кластер (2020–2024 оны дундаж)</h3><p class="sub">Харьцангуй цалин ба цэвэр шилжилт · цэг дээр дарж сонгоно</p><div class="plot tall" id="cl-sc"></div></div>
+    <div class="card"><h3>Аймгуудын кластер (2020–2024 оны дундаж)</h3><p class="sub">Харьцангуй цалин ба цэвэр шилжилт · цэг дээр дарж сонгоно</p><div class="plot tall" id="cl-sc"></div><p class="ins"><b>Олдвор:</b> уул уурхайн аймгууд (улбар шар) цалин өндөр ч хүн ам алдсаар — ирэх, явах урсгал хоёулаа их (ажиллах хүчний эргэлт). Хөдөөгийн 16 аймаг цалин хамгийн бага, алдагдал хамгийн их.</p></div>
    </div>
   </section>
 
@@ -4078,6 +4080,9 @@ const cfg={displayModeBar:false,responsive:true};
 const fmt=v=>v==null||isNaN(v)?'–':(Math.abs(v)>=100?Number(v).toFixed(0):Number(v).toFixed(2));
 const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:NaN;
 const pfmt=p=>p===''||p==null?'—':(p<0.001?'<0.001':Number(p).toFixed(3));
+const ins=(id,html)=>{ const el=$(id); if(el) el.innerHTML='<b>Олдвор:</b> '+html; };
+const corr=(x,y)=>{const n=x.length,mx=mean(x),my=mean(y); let a=0,b=0,c=0; for(let i=0;i<n;i++){a+=(x[i]-mx)*(y[i]-my);b+=(x[i]-mx)**2;c+=(y[i]-my)**2;} return a/Math.sqrt(b*c);};
+const unit=k=>IND[k].split(', ').slice(1).join(', ')||'';
 function plot(id,traces,layout,onClick){ const gd=$(id); Plotly.react(gd,traces,layout,cfg);
   if(onClick&&!gd._bound){ gd.on('plotly_click',onClick); gd._bound=true; } }
 
@@ -4152,14 +4157,21 @@ const PAGE = {
  overview(k,y,r,sub){
   const b1=regRow('M1'), u1=regRow('M1','unemployment'), bi=regRow('M6'), bo=regRow('M7');
   const holt=R.fc[R.fc.length-1]['Holt (damped)'];
-  const ins=(num,col,lab,foot,badge)=>`<div class="card insight"><div class="num" style="color:${col}">${num}</div><div class="lab">${lab}</div><div class="foot">${foot} ${badge||''}</div></div>`;
+  const icard=(num,col,lab,foot,badge)=>`<div class="card insight"><div class="num" style="color:${col}">${num}</div><div class="lab">${lab}</div><div class="foot">${foot} ${badge||''}</div></div>`;
   $('insights').innerHTML=
-    ins('+'+(b1.coef/10).toFixed(1)+'‰','var(--good)','Харьцангуй цалин +0.1 → цэвэр шилжилт',`p = ${pfmt(b1.p_value)}`,'<span class="badge ok">H1 батлагдсан</span>')
-   +ins('p = '+u1.p_value.toFixed(2),'var(--bad)','Ажилгүйдэл шилжилтийг тайлбарлахгүй','β ≈ 0','<span class="badge no">H2 батлагдаагүй</span>')
-   +ins((holt/1000).toFixed(2)+' сая','var(--navy)','Улаанбаатарын хүн ам, 2029 оны таамаг','Holt · MAPE 3.0%')
-   +ins(bi.coef.toFixed(0)+' vs '+bo.coef.toFixed(0),'var(--blue)','Цалин хүн татдаг ч барьдаггүй',`ирэх p ${pfmt(bi.p_value)} · явах p ${pfmt(bo.p_value)}`);
+    icard('+'+(b1.coef/10).toFixed(1)+'‰','var(--good)','Харьцангуй цалин +0.1 → цэвэр шилжилт',`p = ${pfmt(b1.p_value)}`,'<span class="badge ok">H1 батлагдсан</span>')
+   +icard('p = '+u1.p_value.toFixed(2),'var(--bad)','Ажилгүйдэл шилжилтийг тайлбарлахгүй','β ≈ 0','<span class="badge no">H2 батлагдаагүй</span>')
+   +icard((holt/1000).toFixed(2)+' сая','var(--navy)','Улаанбаатарын хүн ам, 2029 оны таамаг','Holt · MAPE 3.0%')
+   +icard(bi.coef.toFixed(0)+' vs '+bo.coef.toFixed(0),'var(--blue)','Цалин хүн татдаг ч барьдаггүй',`ирэх p ${pfmt(bi.p_value)} · явах p ${pfmt(bo.p_value)}`);
   $('ov-map-t').textContent=`${IND[k]} · ${y}`; drawMap('ov-map','ov-leg',k,y,r);
   $('ov-rank-t').textContent=`Эрэмбэ · ${y}`; rankChart('ov-rank',k,y,sub);
+  const cur=D.filter(d=>d.year===y).sort((a,b)=>b[k]-a[k]), avgv=mean(cur.map(d=>d[k]));
+  const npos=cur.filter(d=>d[k]>0).length, top=cur[0], bot=cur[cur.length-1];
+  ins('ov-map-i', (k.endsWith('mig_rate')||k==='pop_growth_pct'?`${y} онд 22 нэгжээс <b>${npos}</b> нь эерэг. `:'')
+    +`Хамгийн өндөр <b>${top.aimag}</b> (${fmt(top[k])}), хамгийн бага <b>${bot.aimag}</b> (${fmt(bot[k])}); 22 нэгжийн дундаж ${fmt(avgv)}.`);
+  const ub=cur.find(d=>d.aimag==='Улаанбаатар'), rk=cur.indexOf(ub)+1;
+  ins('ov-rank-i', `Хамгийн өндөр ба бага аймгийн зөрүү <b>${fmt(top[k]-bot[k])}</b> ${unit(k)}. Нийслэл ${rk}-р байранд.`
+    +(SEL.length?' Сонгосон: '+SEL.map(a=>{const d=cur.find(x=>x.aimag===a);return `${a} ${cur.indexOf(d)+1}-р (${fmt(d[k])})`;}).join(', ')+'.':''));
  },
  trends(k,y,r,sub){
   const has=SEL.length>0, aimags=[...new Set(sub.map(d=>d.aimag))];
@@ -4171,6 +4183,11 @@ const PAGE = {
       line:{width:on?3.5:(has?1:(a==='Улаанбаатар'?3:1.5)),color:on?selColor(a):(has?'#d0d5dd':CL[s[0].cluster])},
       opacity:on||!has?1:.7,hovertemplate:a+'<br>%{x}: %{y:.2f}<extra></extra>'};}).sort((p,q)=>SEL.includes(p.name)-SEL.includes(q.name));
   plot('tr-ts',t,L('Он',IND[k],{shapes:[vline]}),e=>toggle(e.points[0].data.name));
+  const y0=k.endsWith('_pct')||k==='wage_growth_pct'?2011:2010;
+  const chg=aimags.map(a=>{const s=sub.filter(d=>d.aimag===a); const v0=(s.find(d=>d.year===y0)||{})[k], v1=(s.find(d=>d.year===y)||{})[k]; return {a,d:v1-v0,v0,v1};}).filter(c=>!isNaN(c.d)).sort((p,q)=>q.d-p.d);
+  const m0=mean(sub.filter(d=>d.year===y0).map(d=>d[k])), m1=mean(sub.filter(d=>d.year===y).map(d=>d[k]));
+  ins('tr-ts-i', y>y0?`${y0} → ${y}: дундаж <b>${fmt(m0)} → ${fmt(m1)}</b> (${m1-m0>=0?'+':''}${fmt(m1-m0)}). Хамгийн их өссөн <b>${chg[0].a}</b> (${chg[0].d>=0?'+':''}${fmt(chg[0].d)}), хамгийн их буурсан <b>${chg[chg.length-1].a}</b> (${fmt(chg[chg.length-1].d)}).`
+    +(k.includes('mig')?' 2017–2019 оны ≈0 утгууд бүртгэлийн гажиг.':''):'Он сонгож өөрчлөлтийг харна уу.');
   const nat=YEARS.map(yy=>mean(D.filter(d=>d.year===yy).map(d=>d[k])));
   let t2;
   if(has){
@@ -4183,6 +4200,10 @@ const PAGE = {
     t2=regs.map((g,i)=>({x:YEARS,y:YEARS.map(yy=>mean(sub.filter(d=>d.region===g&&d.year===yy).map(d=>d[k]))),name:g,mode:'lines+markers',line:{color:pal[i%5],width:2},marker:{size:5}}));
   }
   plot('tr-cmp',t2,L('Он',IND[k],{shapes:[vline]}),e=>toggle(e.points[0].data.name));
+  const natY=nat[YEARS.indexOf(y)];
+  if(has) ins('tr-cmp-i', `${y} онд 22 нэгжийн дундаж ${fmt(natY)}. `+SEL.map(a=>{const v=(D.find(d=>d.aimag===a&&d.year===y)||{})[k]; return `<b>${a}</b> ${v-natY>=0?'дунджаас '+fmt(v-natY)+'-аар дээгүүр':'дунджаас '+fmt(natY-v)+'-аар доогуур'}`;}).join('; ')+'.');
+  else { const rv=[...new Set(sub.map(d=>d.region))].map(g=>({g,v:mean(sub.filter(d=>d.region===g&&d.year===y).map(d=>d[k]))})).sort((a,b)=>b.v-a.v);
+    ins('tr-cmp-i', `${y} онд хамгийн өндөр бүс <b>${rv[0].g}</b> (${fmt(rv[0].v)}), хамгийн бага <b>${rv[rv.length-1].g}</b> (${fmt(rv[rv.length-1].v)}). Аймаг сонговол харьцуулалт болно.`); }
  },
  relation(k,y,r,sub){
   const has=SEL.length>0, yrs=sub.filter(d=>d.year===y);
@@ -4194,6 +4215,10 @@ const PAGE = {
         opacity:s.map(d=>!has||SEL.includes(d.aimag)?.9:.3),line:{color:s.map(d=>SEL.includes(d.aimag)?'#101828':'#fff'),width:s.map(d=>SEL.includes(d.aimag)?2.5:1)}},
       hovertemplate:'%{text}<br>Харьц. цалин %{x:.2f}<br>'+IND[k]+': %{y:.2f}<extra></extra>'};}),
     L('Харьцангуй цалин',IND[k]),e=>toggle(e.points[0].text));
+  if(k!=='wage_rel'){ const rr=corr(yrs.map(d=>d.wage_rel),yrs.map(d=>d[k]));
+    const lvl=Math.abs(rr)>=.5?'хүчтэй':Math.abs(rr)>=.3?'дунд зэргийн':'сул';
+    ins('rel-sc-i', `${y} онд харьцангуй цалин ба «${IND[k].split(',')[0].toLowerCase()}» хоорондын корреляци <b>r = ${rr.toFixed(2)}</b> (n = ${yrs.length}, ${lvl} ${rr>=0?'эерэг':'сөрөг'}). ▶ дарж он бүрээр хэрхэн өөрчлөгдөхийг харна уу.`); }
+  else ins('rel-sc-i','Өөр үзүүлэлт сонгож цалинтай харьцуулна уу.');
   const bi=regRow('M6'), bo=regRow('M7');
   plot('rel-dec',[{type:'bar',x:['Ирэх шилжилт','Явах шилжилт'],y:[bi.coef,bo.coef],marker:{color:['#2a78d6','#c4c9d4']},
     text:[`β=${bi.coef.toFixed(1)}<br>p ${pfmt(bi.p_value)}`,`β=${bo.coef.toFixed(1)}<br>p ${pfmt(bo.p_value)}`],textposition:'outside',
@@ -4212,6 +4237,9 @@ const PAGE = {
   $('mp-top').innerHTML=cur.slice(0,5).map(li).join(''); $('mp-bot').innerHTML=cur.slice(-5).reverse().map(li).join('');
   $('mp-moran').innerHTML=R.moran.map(m=>`<li><span>${m.label}</span><b class="${m.p_perm<0.05?'':''}" style="color:${m.p_perm<0.05?'var(--good)':'var(--ink2)'}">I=${m.moran_I.toFixed(2)} · p=${m.p_perm.toFixed(3)}</b></li>`).join('')
     +'<li class="hint">Цэвэр шилжилт кластергүй; ирэх шилжилт кластерлагдсан.</li>';
+  const byReg=[...new Set(D.map(d=>d.region))].map(g=>({g,v:mean(D.filter(d=>d.region===g&&d.year===y).map(d=>d[k]))})).sort((a,b)=>b.v-a.v);
+  ins('mp-i', `${y} онд бүсүүдээс хамгийн өндөр <b>${byReg[0].g}</b> (${fmt(byReg[0].v)}), хамгийн бага <b>${byReg[byReg.length-1].g}</b> (${fmt(byReg[byReg.length-1].v)}). `
+    +(k==='net_mig_rate'?'Хүн ам татдаг нь нийслэл ба говийн уул уурхайн бүс; Moran\'s I = 0.07 — хөрш аймгууд бүлэглэгддэггүй.':''));
  },
  models(){
   document.querySelectorAll('#mtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===mtab));
@@ -4223,6 +4251,8 @@ const PAGE = {
       line:{color:sty[m][0],dash:sty[m][1],width:m.startsWith('Baseline')?2:2.5},marker:{size:6},hovertemplate:m+'<br>%{x}: RMSE %{y:.2f}<extra></extra>'};}),L('Тест он','RMSE, ‰'));
     $('ml-tab').innerHTML=`<table class="t"><thead><tr><th>Загвар</th><th class="n">RMSE</th><th class="n">± sd</th><th class="n">MAE</th><th class="n">Wilcoxon p</th></tr></thead><tbody>`
       +R.wfs.map(r=>`<tr><td>${r.model}</td><td class="n"><b>${r.RMSE_mean.toFixed(2)}</b></td><td class="n">${r.RMSE_sd.toFixed(2)}</td><td class="n">${r.MAE_mean.toFixed(2)}</td><td class="n ${r.wilcoxon_p_vs_naive!==''&&r.wilcoxon_p_vs_naive<0.05?'sig':''}">${pfmt(r.wilcoxon_p_vs_naive)}</td></tr>`).join('')+'</tbody></table>';
+    const rd=R.wfs.find(r=>r.model.startsWith('Ridge')), nv=R.wfs.find(r=>r.model.startsWith('Baseline: naive'));
+    ins('ml-wf-i', `Ridge дунджаар RMSE <b>${rd.RMSE_mean.toFixed(2)}</b>, naive ${nv.RMSE_mean.toFixed(2)} → <b>${((1-rd.RMSE_mean/nv.RMSE_mean)*100).toFixed(1)}%</b> бага алдаатай (Wilcoxon p = ${pfmt(rd.wilcoxon_p_vs_naive)}). 2020 онд COVID-ийн шокоор бүх загвар алдсан.`);
     plot('ml-shap',[{type:'bar',orientation:'h',y:R.shap.map(s=>s.feature),x:R.shap.map(s=>s.mean_abs_shap),marker:{color:'#2a78d6'},
       text:R.shap.map(s=>s.mean_abs_shap.toFixed(2)),textposition:'outside',hovertemplate:'%{y}: %{x:.2f}<extra></extra>'}],L('дундаж |SHAP|, ‰','',{margin:{l:150,r:30,t:6,b:44},showlegend:false}));
   }
@@ -4231,11 +4261,13 @@ const PAGE = {
     const join=(key)=>[last.year,...fy].map((x,i)=>i?R.fc[i-1][key]:last.population_th);
     const xs=[last.year,...fy];
     plot('fc-ch',[
-      {x:[...xs,...xs.slice().reverse()],y:[...join('ARIMA_hi95'),...join('ARIMA_lo95').reverse()],fill:'toself',fillcolor:'rgba(42,120,214,.12)',line:{width:0},name:'ARIMA 95% интервал',hoverinfo:'skip'},
+      {x:[...xs,...xs.slice().reverse()],y:[...join('ARIMA_hi95'),...join('ARIMA_lo95').reverse()],mode:'lines',fill:'toself',fillcolor:'rgba(42,120,214,.14)',line:{width:0},name:'ARIMA 95% интервал',hoverinfo:'skip'},
       {x:ub.map(d=>d.year),y:ub.map(d=>d.population_th),name:'Бодит',mode:'lines+markers',line:{color:'#101828',width:2.5},marker:{size:5}},
       {x:xs,y:join('Holt (damped)'),name:'Holt (damped)',mode:'lines+markers',line:{color:'#2a78d6',width:3},marker:{size:6}},
       {x:xs,y:join('Naive'),name:'Naive',mode:'lines',line:{color:'#98a2b3',dash:'dash',width:2}}],
       L('Он','Мянган хүн',{hovermode:'x unified'}));
+    const h29=R.fc[R.fc.length-1]['Holt (damped)'], h25=R.fc[0]['Holt (damped)'];
+    ins('fc-i', `Нийслэлийн хүн ам 2024 онд ${last.population_th.toFixed(0)} мянга → 2029 онд <b>${h29.toFixed(0)} мянга</b> (+${((h29/last.population_th-1)*100).toFixed(1)}%). 2025 оны ҮСХ-ны урьдчилсан тоо 1,785 мянга нь таамгаас (${h25.toFixed(0)}) 0.7%-иар зөрүүтэй.`);
     $('fc-tab').innerHTML=`<table class="t"><thead><tr><th>Загвар</th><th class="n">RMSE</th><th class="n">MAE</th><th class="n">MAPE %</th></tr></thead><tbody>`
       +[...R.fcm].sort((a,b)=>a.RMSE-b.RMSE).map((r,i)=>`<tr><td>${i===0?'<b>'+r.model+'</b>':r.model}</td><td class="n">${r.RMSE.toFixed(1)}</td><td class="n">${r.MAE.toFixed(1)}</td><td class="n">${r['MAPE_%'].toFixed(2)}</td></tr>`).join('')
       +'</tbody></table><p class="muted" style="margin-top:12px">2025 оны ҮСХ-ны урьдчилсан тоо 1,785 мянга — Holt таамгаас 0.7%-иар зөрүүтэй.</p>';

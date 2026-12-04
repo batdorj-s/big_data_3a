@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from config import GEO_PATH, ISO_TO_AIMAG, PROCESSED, TAB
-from style import BLUE, GRAY, INK2, ORANGE, plt, save
+from style import BLUE, GRAY, INK2, ORANGE, headline, plt, save
 
 import geopandas as gpd
 
@@ -100,7 +100,9 @@ I_net = glob.loc[glob.variable == "net_mig_rate"].iloc[0]
 ax.text(.98, .04, f"Moran's I = {I_net.moran_I:.2f}, p = {I_net.p_perm:.2f}", transform=ax.transAxes, ha="right", va="bottom", color=INK2)
 ax.set_xlabel("Цэвэр шилжилт (z-оноо)")
 ax.set_ylabel("Хөрш аймгуудын дундаж (spatial lag)")
-ax.set_title("Moran-ийн scatterplot: цэвэр шилжилт, 2010–2024")
+fig.tight_layout()
+headline(fig, "Цэвэр шилжилт орон зайн хувьд кластергүй: нийслэл, Өмнөговь бол «арлууд»",
+         "Moran scatterplot · баруун доод = өөрөө өндөр, хөршүүд нь бага (HL)")
 save(fig, "fig19_moran_scatter.png")
 
 (TAB / "spatial_summary.json").write_text(json.dumps({

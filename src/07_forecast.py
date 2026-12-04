@@ -10,7 +10,7 @@ from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
 from config import RAW, TAB
-from style import AQUA, BLUE, GRAY, INK2, ORANGE, plt, save
+from style import AQUA, BLUE, GRAY, INK, INK2, ORANGE, halo, headline, plt, save
 
 warnings.filterwarnings("ignore")
 H = 5
@@ -71,12 +71,15 @@ fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
 ax = axes[0]
 ax.plot(s.index.year[-20:], s.values[-20:], color="#0b0b0b", marker="o", ms=3, label="Бодит")
 styles = {"Naive": (GRAY, "--"), "Drift": (ORANGE, "--"), "Moving": (GRAY, ":"), "Holt": (AQUA, "-"), "ARIMA": (BLUE, "-")}
+mape = metrics.set_index("model")["MAPE_%"]
 for k, f in fc.items():
     c, ls = next(v for kk, v in styles.items() if k.startswith(kk))
-    ax.plot(f.index.year, f.values, color=c, ls=ls, lw=1.8, label=k)
+    strong = k.split("(")[0] == best.split("(")[0] or k == "Naive"
+    ax.plot(f.index.year, f.values, color=c, ls=ls, lw=2.6 if strong else 1.3, alpha=1 if strong else .55,
+            label=f"{k} — MAPE {mape[k]:.1f}%")
 ax.axvspan(test.index.year[0] - .5, test.index.year[-1] + .5, color="#f1f0ec", zorder=0)
 ax.text(test.index.year[0] - .3, s.values[-20], "holdout", color=INK2, fontsize=8)
-ax.set_title("а. Holdout шалгалт (2020–2024)"); ax.set_xlabel("Он"); ax.set_ylabel("Мянган хүн")
+ax.set_title("а. Holdout шалгалт: сүүлийн 5 оныг нууж таамагласан", fontsize=11); ax.set_xlabel("Он"); ax.set_ylabel("Мянган хүн")
 ax.legend(fontsize=7.5, loc="upper left")
 ax = axes[1]
 ax.plot(s.index.year[-15:], s.values[-15:], color="#0b0b0b", marker="o", ms=3, label="Бодит 2010–2024")
@@ -86,11 +89,19 @@ arima_key = [k for k in fut if k.startswith("ARIMA")][0]
 ax.fill_between(out.index, out["ARIMA_lo95"], out["ARIMA_hi95"], color=BLUE, alpha=.12, label="ARIMA 95% интервал")
 if actual_2025:
     ax.scatter([2025], [actual_2025], color=ORANGE, zorder=5, s=40, label="2025 урьдчилсан бодит")
-ax.set_title("б. Улаанбаатарын хүн ам, 2025–2029 таамаг"); ax.set_xlabel("Он"); ax.set_ylabel("Мянган хүн")
+ax.annotate(f"2029: {out[best_key].iloc[-1]:,.0f} мян.", (out.index[-1], out[best_key].iloc[-1]), xytext=(-10, 10),
+            textcoords="offset points", ha="right", fontsize=9, fontweight="bold", color=BLUE, path_effects=halo())
+if actual_2025:
+    ax.annotate(f"2025 урьдчилсан: {actual_2025:,.0f}\n(таамгаас {abs(out[best_key].iloc[0] / actual_2025 - 1) * 100:.1f}% зөрүү)",
+                (2025, actual_2025), xytext=(12, -28), textcoords="offset points", fontsize=8.5, color=ORANGE,
+                arrowprops=dict(arrowstyle="-", color=ORANGE, lw=.7))
+ax.set_title(f"б. Таамаг 2025–2029: {best_key}", fontsize=11); ax.set_xlabel("Он"); ax.set_ylabel("Мянган хүн")
 ax.legend(fontsize=7.5, loc="upper left")
 for ax in axes:
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
 fig.tight_layout()
+headline(fig, f"Нийслэлийн хүн ам 2029 онд ≈ {out[best_key].iloc[-1] / 1000:.2f} сая болохоор байна",
+         f"{best_key} загвар holdout дээр MAPE {mape[best]:.1f}% (naive {mape['Naive']:.1f}%) — бүх загвар 2020-иос хойших хурдатгалыг дутуу үнэлсэн")
 save(fig, "fig12_forecast_ub_population.png")
 
 summary = {"series": "Улаанбаатарын жилийн дундаж хүн ам (мянган хүн), 1990–2024",

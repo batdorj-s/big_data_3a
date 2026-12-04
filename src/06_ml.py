@@ -11,7 +11,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from config import PROCESSED, TAB
-from style import BLUE, GRAY, INK2, ORANGE, plt, save
+from style import BLUE, GRAY, INK, INK2, ORANGE, headline, pfmt, plt, save
 
 df = pd.read_csv(PROCESSED / "panel_aimag_year.csv", encoding="utf-8-sig")
 df["is_ub"] = (df.aimag == "Улаанбаатар").astype(int)
@@ -82,7 +82,10 @@ lim = [min(yte.min(), p.min()) - 2, max(yte.max(), p.max()) + 2]
 ax.plot(lim, lim, color=GRAY, ls="--", lw=1)
 ax.set_xlim(lim); ax.set_ylim(lim)
 ax.set_xlabel("Бодит цэвэр шилжилт, ‰"); ax.set_ylabel("Таамагласан, ‰")
-ax.set_title(f"Бодит ба таамаг ({best_name}, 2021–2024)")
+ax.set_title(f"{best_name}, тест 2021–2024", fontsize=11)
+fig.tight_layout()
+headline(fig, "Загвар дунд утгуудыг сайн, хэт сөрөг утгыг дутуу таамагладаг",
+         "Тасархай = төгс таамаг; −20‰-оос доош шокуудыг өмнөх оны мэдээллээр урьдчилах боломжгүй")
 save(fig, "fig9_ml_actual_vs_pred.png")
 
 # Fig 10: SHAP for best tree model
@@ -90,13 +93,21 @@ explainer = shap.TreeExplainer(tree)
 sv = explainer.shap_values(Xte)
 imp = pd.Series(np.abs(sv).mean(0), index=FEATURES).sort_values()
 imp.rename(NAMES).round(3).to_csv(TAB / "t7_shap_importance.csv", header=["mean_abs_shap"], encoding="utf-8-sig")
-fig, ax = plt.subplots(figsize=(8, 4))
-ax.barh([NAMES[i] for i in imp.index], imp.values, color=BLUE, height=.6)
+fig, ax = plt.subplots(figsize=(8.5, 4))
+hyp = {"wage_rel_lag1": BLUE, "wage_growth_pct": BLUE, "unemployment_rate_lag1": ORANGE}
+ax.barh([NAMES[i] for i in imp.index], imp.values, color=[hyp.get(i, "#c9c8c2") for i in imp.index], height=.6)
 for i, v in enumerate(imp.values):
-    ax.text(v + .05, i, f"{v:.2f}", va="center", fontsize=8, color=INK2)
+    ax.text(v + .05, i, f"{v:.2f}", va="center", fontsize=8.5, color=INK2)
 ax.grid(axis="y", visible=False)
-ax.set_xlabel("Дундаж |SHAP| утга, ‰ (таамагт үзүүлэх нөлөө)")
-ax.set_title(f"Хувьсагчийн ач холбогдол — SHAP ({best_tree_name})")
+ax.set_xlabel("Дундаж |SHAP|, ‰ — таамгийг дунджаар хэдэн промиллоор өөрчилдөг вэ")
+from matplotlib.patches import Patch
+ax.legend(handles=[Patch(color=BLUE, label="цалингийн хувьсагч (H1)"), Patch(color=ORANGE, label="ажилгүйдэл (H2)"),
+                   Patch(color="#c9c8c2", label="бусад")], loc="lower right", fontsize=8)
+fig.tight_layout()
+top = imp.index[-1]
+headline(fig, f"Таамагт «{NAMES[top]}» хамгийн нөлөөтэй; ажилгүйдэл бараг нөлөөгүй",
+         f"SHAP, {best_tree_name}, тест 2021–2024 · ажилгүйдлийн нөлөө {imp['unemployment_rate_lag1']:.2f}‰, "
+         f"цалингийн өсөлтийнх {imp['wage_growth_pct']:.2f}‰")
 save(fig, "fig10_shap_importance.png")
 
 # Scenario: relative wage +10% for every aimag in 2024 -> predicted 2025 net migration rate
@@ -120,15 +131,30 @@ for mn in scen_models:
 scen = scen.round(3)
 scen.to_csv(TAB / "t8_scenario_wage_plus10.csv", index=False, encoding="utf-8-sig")
 
-s = scen.set_index("aimag")["Δ wage+10% (Ridge)"].sort_values()
-fig, ax = plt.subplots(figsize=(8, 6))
-ax.barh(s.index, s.values, color=BLUE, height=.65)
-for i, v in enumerate(s.values):
-    ax.text(v + .02, i, f"+{v:.2f}", va="center", fontsize=8, color=INK2)
+reg = pd.read_csv(TAB / "t5_panel_regression.csv", encoding="utf-8-sig")
+coef = lambda m, t: reg[(reg.model.str.startswith(m)) & (reg.term.str.startswith(t))].coef.iloc[0]
+panel_w = coef("M1", "wage") * last["wage_rel"].mean() * 0.10
+panel_u = coef("M1", "unemp") * last["unemployment_rate"].mean() * 0.10
+comp = pd.DataFrame({
+    "Цалин +10%": [scen["Δ wage+10% (Ridge)"].mean(), scen["Δ wage+10% (RandomForest)"].mean(), panel_w],
+    "Ажилгүйдэл +10%": [scen["Δ unemp+10% (Ridge)"].mean(), scen["Δ unemp+10% (RandomForest)"].mean(), panel_u],
+}, index=["Ridge (богино хугацаа,\nаймгийн түүх тооцсон)", "Random Forest", "Панел регресс M1\n(аймгуудын хоорондын ялгаа)"])
+comp.round(3).to_csv(TAB / "t8b_scenario_method_comparison.csv", encoding="utf-8-sig")
+fig, ax = plt.subplots(figsize=(9.5, 4))
+yy = np.arange(len(comp))
+ax.barh(yy - .19, comp["Цалин +10%"], height=.36, color=BLUE, label="харьцангуй цалин +10%")
+ax.barh(yy + .19, comp["Ажилгүйдэл +10%"], height=.36, color=ORANGE, label="ажилгүйдэл +10%")
+for i, (w_, u_) in enumerate(zip(comp["Цалин +10%"], comp["Ажилгүйдэл +10%"])):
+    ax.text(max(w_, 0) + .05, i - .19, f"{w_:+.2f}‰", va="center", fontsize=9, color=INK)
+    ax.text(max(u_, 0) + .05, i + .19, f"{u_:+.2f}‰", va="center", fontsize=9, color=INK2)
 ax.axvline(0, color=INK2, lw=1)
-ax.grid(axis="y", visible=False)
-ax.set_xlabel("2025 оны таамаг цэвэр шилжилтийн өөрчлөлт, ‰ (Ridge загвар)")
-ax.set_title("Сценари: харьцангуй цалин 10% өсвөл")
+ax.set_yticks(yy, comp.index); ax.invert_yaxis(); ax.grid(axis="y", visible=False)
+ax.set_xlim(min(comp.min().min(), 0) - .3, comp.max().max() + .8)
+ax.set_xlabel("22 нэгжийн дундаж цэвэр шилжилтийн өөрчлөлт, ‰ (2024 → 2025)")
+ax.legend(loc="lower right", fontsize=8.5)
+fig.tight_layout()
+headline(fig, f"Цалин 10% өсөхөд урт хугацаанд +{panel_w:.1f}‰, богино хугацаанд ердөө +{comp.iloc[0, 0]:.1f}‰",
+         "Цалингийн нөлөө аймгуудын хоорондын урт хугацааны ялгаанд байдаг; ажилгүйдлийн сценари бүх аргаар ≈ 0")
 save(fig, "fig11_scenario_wage10.png")
 
 
@@ -159,15 +185,21 @@ wf_sum["wilcoxon_p_vs_naive"] = [np.nan if k == naive_key else
 wf_sum.round(4).to_csv(TAB / "t6c_ml_walkforward_summary.csv", encoding="utf-8-sig")
 print(wf_sum.round(3).to_string())
 
-fig, ax = plt.subplots(figsize=(9, 4))
-sty = {"Baseline: naive (өмнөх оны утга)": (GRAY, "--"), "Baseline: аймгийн түүхэн дундаж": (GRAY, ":"),
-       "Ridge regression": (ORANGE, "-"), "Random Forest": (BLUE, "-"), "Gradient Boosting": ("#1baf7a", "-")}
+fig, ax = plt.subplots(figsize=(9.5, 4.2))
+sty = {"Baseline: naive (өмнөх оны утга)": (INK2, "--", 2.2, 1), "Baseline: аймгийн түүхэн дундаж": ("#c9c8c2", ":", 1.5, .9),
+       "Ridge regression": (ORANGE, "-", 3, 1), "Random Forest": (BLUE, "-", 1.6, .55), "Gradient Boosting": ("#1baf7a", "-", 1.6, .55)}
+ax.axvspan(2019.5, 2020.5, color="#f1f0ec", zorder=0)
+ax.text(2020, .03, "COVID-19\nхөл хорио", transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=8, color=INK2)
 for name, g in wf.groupby("model", sort=False):
-    c, ls = sty[name]
-    ax.plot(g.test_year, g.RMSE, color=c, ls=ls, marker="o", ms=4, label=name)
-ax.set_xlabel("Тест он (сургалт = өмнөх бүх он)"); ax.set_ylabel("RMSE, ‰")
-ax.set_title("Walk-forward үнэлгээ: тест он бүрийн алдаа")
-ax.legend(fontsize=8, ncol=2, loc="upper center", bbox_to_anchor=(.5, -.18))
+    c, ls, lw, al = sty[name]
+    ax.plot(g.test_year, g.RMSE, color=c, ls=ls, lw=lw, alpha=al, marker="o", ms=4,
+            label=f"{name} — {wf_sum.loc[name, 'RMSE_mean']:.2f}")
+ax.set_xlabel("Тест он (сургалт = өмнөх бүх он)"); ax.set_ylabel("RMSE, ‰ (бага нь сайн)")
+ax.legend(fontsize=8, ncol=2, loc="upper center", bbox_to_anchor=(.5, -.18), title="загвар — 7 жилийн дундаж RMSE", title_fontsize=8)
+fig.tight_layout()
+rd, nv = wf_sum.loc["Ridge regression"], wf_sum.loc[naive_key]
+headline(fig, f"Ridge нь naive таамгаас {(1 - rd.RMSE_mean / nv.RMSE_mean) * 100:.1f}%-иар бага алдаатай ({pfmt(rd.wilcoxon_p_vs_naive)})",
+         "2018–2024 он бүрийг өмнөх бүх оноор сургаж тестэлсэн; 2020 оны шокийг ямар ч загвар урьдчилж чадаагүй")
 save(fig, "fig8b_ml_walkforward.png")
 
 summary = {"best_model": best_name, "best_tree": best_tree_name,
